@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for new in news %}
+    <article>
+        <!-- Headline -->
+        <h3>{{new.Headline}}</h3>
+        
+        <!-- Date -->
+        <time>{{new.data}}</time>
+        
+        <!-- Body -->
+        <p>{{new.body}}</p>
+      </article>
+      {% endfor %}
+</body>
+</html>

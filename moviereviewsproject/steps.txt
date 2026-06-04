@@ -1,0 +1,78 @@
+ cmd 
+ -->python --version
+ version > 3.8
+ -->pip install --pre django
+
+
+vs code
+ -->python -m django startproject moviereviews
+ --> python manage.py runserver
+
+ (appliction banava)
+ -->python manage.py startapp movie(all task do at this folder)
+
+ --> python manage.py runserver
+ -->http://127.0.0.1:8000/admin/login/?next=/admin/
+
+ --->setting.py add karvu padse
+
+ --->urls.py(moviereviews)
+ from movie import views as movieViews
+ path(' ',movieViews.home),
+
+ --->views.py(movie)
+ from django.http import HttpResponse
+ def home(request):
+    return HttpResponse("<h1>Welcome to Home page</h1>")(home page hello world print karse)
+
+--->movie maa teplates folder banviesu ema home.html file banvisu
+
+--->pachi html file ne views.py maa home.html file render karvisu 
+return render(request,'home.html')
+
+
+app lju 
+url ljiet(enroll name roll)
+
+
+username:DevisonD5
+password:DevisonD5
+
+news model
+backend hadline description 
+
+
+
+-----------------------------------------------------------------------------------------------------------
+news App:-
+
+(folder banvse)
+python manage.py startapp news
+
+(setting.py)--->master folder (moviereviews)
+INSTALLED_APPS--->news add karisu 
+
+(urls.py)--->
+from django.url import path,include
+path('news/',include('news.urls'))(news app maa have home about badha page ni url banvanie master folder ni url file maa nahi)
+
+(urls.py)-->(news app maa folder banvisu )
+urlpatters=[
+    path('',views.news,name='news')(function banvisu views.py (news app vadi views file))
+]
+
+(models.py)-->(news app)
+class News(models.Model):
+    headline=models.Charfield(max_length=200)
+    body=models.TextField()
+    date=models.DateField()
+
+(terminals)
+python manage.py makemigrations
+python manage.py migrate
+
+admin.py(news app)
+from django.contrib import admin
+# Register your models here.
+from.models import News
+admin.site.register(News)
